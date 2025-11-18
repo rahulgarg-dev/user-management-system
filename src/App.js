@@ -1,25 +1,36 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { Routes, Route, Link } from "react-router-dom";
+import Home from "./pages/Home";
+import Users from "./pages/Users";
 
-function App() {
+/**
+ * App - top level routes and navigation
+ */
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="app-root">
+      <header className="app-header">
+        <div className="brand">
+          <h1>User Management</h1>
+          <p className="subtitle">React CRUD assignment • JSONPlaceholder</p>
+        </div>
+
+        <nav className="nav">
+          <Link to="/" className="nav-link">Home</Link>
+          <Link to="/users" className="nav-link">Users</Link>
+        </nav>
       </header>
+
+      <main className="app-main">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/users" element={<Users />} />
+        </Routes>
+      </main>
+
+      <footer className="app-footer">
+        <small>Built for SynLabs assignment — uses https://jsonplaceholder.typicode.com</small>
+      </footer>
     </div>
   );
 }
-
-export default App;

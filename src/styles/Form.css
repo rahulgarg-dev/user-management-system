@@ -1,0 +1,54 @@
+/* Basic responsive styling and form styles for the assignment */
+
+/* Reset-ish */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, Roboto, Arial, sans-serif; background: #f6f7fb; color: #111827; }
+
+/* App layout */
+.app-root { max-width: 1100px; margin: 18px auto; padding: 12px; }
+.app-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.brand h1 { margin: 0; font-size: 20px; }
+.subtitle { margin: 0; color: #6b7280; font-size: 12px; }
+.nav { display: flex; gap: 8px; }
+.nav-link { text-decoration: none; color: #2563eb; border: 1px solid rgba(37,99,235,0.15); padding: 6px 10px; border-radius: 8px; }
+
+/* cards */
+.card { background: #fff; padding: 14px; border-radius: 10px; box-shadow: 0 2px 6px rgba(16,24,40,0.04); margin-bottom: 16px; }
+.center-card { text-align: center; }
+
+/* form */
+.form-card { max-width: 500px; margin-bottom: 18px; }
+.form label { display: block; margin-bottom: 8px; font-size: 14px; color: #374151; }
+.form input { width: 100%; padding: 10px 12px; margin-top: 6px; border: 1px solid #e6e9ef; border-radius: 8px; font-size: 14px; }
+.form .form-actions { margin-top: 12px; display: flex; gap: 10px; align-items: center; }
+.btn { padding: 8px 12px; border: 1px solid rgba(0,0,0,0.08); background: #fff; border-radius: 8px; cursor: pointer; }
+.btn.small { padding: 6px 8px; font-size: 14px; }
+.btn.primary { background: #2563eb; color: #fff; border: none; }
+.btn.danger { border-color: rgba(239,68,68,0.12); color: #ef4444; background: transparent; }
+
+/* table */
+.table-wrap { overflow-x: auto; }
+.user-table { width: 100%; border-collapse: collapse; }
+.user-table th, .user-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #eef2f6; }
+.user-table th { background: #fafafa; font-weight: 600; color: #111827; }
+
+/* spinner & errors */
+.spinner { padding: 12px; background: #fff; border-radius: 8px; text-align: center; margin-bottom: 12px; }
+.error-box { background: #fff0f0; color: #b91c1c; padding: 10px; border-radius: 8px; margin-bottom: 12px; }
+
+/* page specific */
+.users-page { display: grid; grid-template-columns: 1fr; gap: 16px; }
+
+/* footer */
+.app-footer { margin-top: 18px; text-align: center; color: #6b7280; font-size: 13px; }
+
+/* responsive */
+@media (min-width: 900px) {
+  .users-page { grid-template-columns: 400px 1fr; align-items: start; }
+  .form-card { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .brand h1 { font-size: 18px; }
+  .nav { gap: 6px; flex-wrap: wrap; }
+  .user-table th, .user-table td { padding: 8px; font-size: 14px; }
+}
